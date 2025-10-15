@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .dashboard-header {
+            text-align: center;
+            margin: 40px 0;
+            font-weight: bold;
+            color: #333;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .card-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .navbar-nav .nav-link {
+            font-size: 18px;
+            transition: 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transform: scale(1.05);
+        }
+        .fancy-link {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+        .fancy-link.register { background: #28a745; }
+        .fancy-link.register:hover { background: #218838; transform: scale(1.05); }
+        .fancy-link.login { background: #007bff; }
+        .fancy-link.login:hover { background: #0056b3; transform: scale(1.05); }
+
+        /* Custom style for the chart container */
+        .chart-container {
+            margin-top: 30px;
+            padding: 20px;
+        }
+    </style>
+    
+	</head>
+  
+	<body>
+		
+		<nav class="navbar navbar-expand-lg" style="background: linear-gradient(90deg, #007bff, #6610f2);">
+		    <div class="container-fluid">
+		        <a class="navbar-brand fw-bold text-white" href="#" style="font-size: 24px;">Counsellor Portal</a>
+		        <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+		            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+		            <ul class="navbar-nav">
+		                <li class="nav-item">
+		                    <a class="nav-link text-white px-3" href="dashboard">
+		                        <i class="bi bi-speedometer2"></i> Dashboard
+		                    </a>
+		                </li>
+		                <li class="nav-item">
+		                    <a class="nav-link text-white px-3" href="enquiry">
+		                        <i class="bi bi-plus-circle"></i> Add Enquiry
+		                    </a>
+		                </li>
+		                <li class="nav-item">
+		                    <a class="nav-link text-white px-3" href="view-enquiries">
+		                        <i class="bi bi-list-ul"></i> View Enquiries
+		                    </a>
+		                </li>
+		                <li class="nav-item">
+		                    <a class="nav-link text-warning fw-bold px-3" href="Logout">
+		                        <i class="bi bi-box-arrow-right"></i> Logout
+		                    </a>
+		                </li>
+		            </ul>
+		        </div>
+		    </div>
+		</nav>
+
+		
+		
+		<div class="container">
+		    <h1 class="dashboard-header">Dashboard</h1>
+
+		    <div class="row g-4">
+		        <div class="col-md-3">
+		            <div class="card text-center p-3">
+		                <h5 class="card-title">Total Enquiries</h5>
+		                <p class="card-value" th:text="${dashboardInfo.totalEnqs}"></p>
+		            </div>
+		        </div>
+
+		        <div class="col-md-3">
+		            <div class="card text-center p-3">
+		                <h5 class="card-title">Open Enquiries</h5>
+		                <p class="card-value" th:text="${dashboardInfo.openEnqs}"></p>
+		            </div>
+		        </div>
+
+		        <div class="col-md-3">
+		            <div class="card text-center p-3">
+		                <h5 class="card-title">Enrolled Enquiries</h5>
+		                <p class="card-value" th:text="${dashboardInfo.enrollEnqs}"></p>
+		            </div>
+		        </div>
+
+		        <div class="col-md-3">
+		            <div class="card text-center p-3">
+		                <h5 class="card-title">Lost Enquiries</h5>
+		                <p class="card-value" th:text="${dashboardInfo.lostEnqs}"></p>
+		            </div>
+		        </div>
+		    </div>
+        
+            <div class="row g-4 chart-container justify-content-center">
+                <div class="col-lg-8 col-md-10"> 
+                    <div class="card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Follower Growth</h5>
+                        </div>
+                        <p class="text-muted" style="font-size: 14px;">
+                            With **22.8% growth rate** we are steadily growing .
+                        </p>
+                        <div style="height: 300px;">
+                            <canvas id="followerGrowthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+		
+		
+		<div style="text-align:center; margin-top: 50px;">
+		    <a href="register" class="fancy-link register">Click here to Register</a>
+		    <a href="/" class="fancy-link login">Click here to Login</a>
+		</div>
+	
+	
+	<li class="nav-item">
+	  <a class="nav-link px-3" th:href="@{/Logout}"> </a>
+	</li>
+	
+	
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('followerGrowthChart');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'],
+                    datasets: [{
+                        label: 'Followers',
+                        data: [5800, 4200, 8500, 5600, 6800, 9800, 6500, 5800, 5900, 5700, 5500, 5900],
+                        // Customize colors based on the image: blue for high, grey for others
+                        backgroundColor: (context) => {
+                            const value = context.dataset.data[context.dataIndex];
+                            // Simulate the highlighted weeks in the original image
+                            if (value >= 8000) {
+                                return '#007bff'; // Bootstrap Primary Blue
+                            } else {
+                                return '#ced4da'; // Light Grey
+                            }
+                        },
+                        borderRadius: 4,
+                        hoverBackgroundColor: '#0056b3',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Allows setting the height
+                    plugins: {
+                        legend: {
+                            display: false, // Hide the dataset legend
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'decimal' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10000,
+                            ticks: {
+                                callback: function(value, index, ticks) {
+                                    // Format y-axis labels to 'k' (e.g., 2k, 4k)
+                                    if (value >= 1000) {
+                                        return value / 1000 + 'k';
+                                    }
+                                    return value;
+                                }
+                            },
+                            grid: {
+                                display: true,
+                                color: '#e9ecef' // Light grid lines
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false // Hide vertical grid lines
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+  </body>
